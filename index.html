@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şehit Erkan Er Çalışma Platformu</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=2.3">
+</head>
+<body>
+    <!-- Header Bölümü -->
+    <header class="header-section">
+        <div class="container">
+            <div class="row align-items-center py-3">
+                <div class="col-md-8">
+                    <div class="logo-section">
+                        <h1 class="mb-1"><i class="bi bi-mortarboard-fill me-2"></i>ŞEHİT ERKAN ER ÇALIŞMA</h1>
+                        <p class="subtitle mb-0">Eğitim ve Çalışma Platformu</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="user-section">
+                        <button id="loginBtn" class="btn btn-login">
+                            <i class="bi bi-person-circle me-2"></i>Giriş Yap
+                        </button>
+                        <div id="userInfo" class="user-info d-none">
+                            <span id="userEmail" class="me-2"></span>
+                            <button id="logoutBtn" class="btn btn-logout btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i>Çıkış
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigasyon Menüsü (Dropdown ile) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <!-- Aktif Kullanıcı Sayacı -->
+            <div class="navbar-brand me-3">
+                <span id="activeUsersCounter" class="active-users-counter">
+                    <i class="bi bi-eye-fill me-1"></i>
+                    <span id="activeUsersCount">0</span>
+                </span>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <!-- ANA SAYFA -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="haberler">
+                            <i class="bi bi-house-fill me-1"></i>ANA SAYFA
+                        </a>
+                    </li>
+
+                    <!-- OKULUMUZ Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="okulumuzDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-building me-1"></i>OKULUMUZ
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="okulumuzDropdown">
+                            <li><a class="dropdown-item" href="#" data-page="haberler">
+                                <i class="bi bi-newspaper me-2"></i>Haberler
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="sinav-tarihleri">
+                                <i class="bi bi-calendar-event me-2"></i>Sınav Tarihleri
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="ogretmenler">
+                                <i class="bi bi-people me-2"></i>Öğretmenlerimiz
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="tanitim">
+                                <i class="bi bi-info-circle me-2"></i>Okulumuzun Tanıtımı
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="kurallar">
+                                <i class="bi bi-file-text me-2"></i>Okulumuzun Kuralları
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- DERSLER Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="derslerDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-book me-1"></i>DERSLER
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="derslerDropdown">
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="inkilap">
+                                <i class="bi bi-flag me-2"></i>İnkılap Tarihi
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="matematik">
+                                <i class="bi bi-calculator me-2"></i>Matematik
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="sosyal">
+                                <i class="bi bi-globe me-2"></i>Sosyal Bilgiler
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="fen">
+                                <i class="bi bi-lightbulb me-2"></i>Fen Bilimleri
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="turkce">
+                                <i class="bi bi-pen me-2"></i>Türkçe
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="ingilizce">
+                                <i class="bi bi-translate me-2"></i>İngilizce
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="din">
+                                <i class="bi bi-book-half me-2"></i>Din Kültürü ve Ahlak Bilgisi
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="teknoloji">
+                                <i class="bi bi-gear me-2"></i>Teknoloji Tasarım
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="muzik">
+                                <i class="bi bi-music-note-beamed me-2"></i>Müzik
+                            </a></li>
+                            <li><a class="dropdown-item ders-link" href="#" data-ders="gorsel">
+                                <i class="bi bi-palette me-2"></i>Görsel Sanatlar
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- LGS ÇALIŞMA Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="lgsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-trophy me-1"></i>LGS ÇALIŞMA
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="lgsDropdown">
+                            <li><a class="dropdown-item" href="#" data-page="lgs-teknikler">
+                                <i class="bi bi-lightbulb me-2"></i>LGS Teknikleri
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="lgs-testler">
+                                <i class="bi bi-journal-check me-2"></i>Testler
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="lgs-konu">
+                                <i class="bi bi-book me-2"></i>Konu Anlatımları
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- YÖNETİM Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="yonetimDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-gear me-1"></i>YÖNETİM
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="yonetimDropdown">
+                            <li><a class="dropdown-item" href="#" data-page="duyurular">
+                                <i class="bi bi-megaphone me-2"></i>Duyurular
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="idare">
+                                <i class="bi bi-person-badge me-2"></i>İdare
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- EKSTRA Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="ekstraDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-star me-1"></i>EKSTRA
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="ekstraDropdown">
+                            <li><a class="dropdown-item" href="#" data-page="tatil-gunleri">
+                                <i class="bi bi-calendar-check me-2"></i>Tatil Günleri
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="lgs-sayac">
+                                <i class="bi bi-trophy me-2"></i>LGS SAYAÇ
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="istiklal-marsi">
+                                <i class="bi bi-flag me-2"></i>İstiklal Marşı
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="genclige-hitabe">
+                                <i class="bi bi-quote me-2"></i>Gençliğe Hitabe
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="kodlama">
+                                <i class="bi bi-braces me-2"></i>Kodlama
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="hesap-makinesi">
+                                <i class="bi bi-calculator me-2"></i>Hesap Makinesi
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- TEKNİK Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="teknikDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-tools me-1"></i>TEKNİK
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="teknikDropdown">
+                            <li><a class="dropdown-item" href="#" data-page="asent">
+                                <i class="bi bi-code-slash me-2"></i>Asent Studios
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="destek">
+                                <i class="bi bi-headset me-2"></i>Teknik Destek
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-page="credits">
+                                <i class="bi bi-award me-2"></i>Credits
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- AYARLAR -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="ayarlarToggle">
+                            <i class="bi bi-sliders me-1"></i>AYARLAR
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="main-content py-5">
+        <div class="container">
+
+            <!-- Carousel (Ana Sayfa Slayt Gösterisi) -->
+            <section id="hero-carousel-section" class="mb-5">
+                <div class="carousel-header d-flex justify-content-between align-items-center mb-3">
+                    <h3><i class="bi bi-images me-2"></i>Okulumuzdan Görüntüler</h3>
+                    <button class="btn btn-add d-none" id="addCarouselBtn">
+                        <i class="bi bi-plus-circle me-1"></i>Slayt Ekle
+                    </button>
+                </div>
+
+                <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                    <!-- Carousel İndikatörleri -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                    </div>
+
+                    <!-- Carousel İçeriği -->
+                    <div class="carousel-inner" id="carouselContent">
+                        <!-- Varsayılan Slaytlar (Firebase'den yüklenecek) -->
+                        <div class="carousel-item active">
+                            <div class="carousel-placeholder">
+                                <i class="bi bi-image display-1"></i>
+                                <h4 class="mt-3">Hoş Geldiniz</h4>
+                                <p>Şehit Erkan Er Çalışma Platformuna</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-placeholder bg-gradient-2">
+                                <i class="bi bi-book display-1"></i>
+                                <h4 class="mt-3">Dersler</h4>
+                                <p>Tüm dersler için kaynak ve içerikler</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-placeholder bg-gradient-3">
+                                <i class="bi bi-trophy display-1"></i>
+                                <h4 class="mt-3">LGS Hazırlık</h4>
+                                <p>Başarıya giden yolda yanınızdayız</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Kontrolleri -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Önceki</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Sonraki</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Haberler Sayfası -->
+            <section id="page-haberler" class="page-section">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-newspaper me-2"></i>Haberler</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>Yeni Haber Ekle
+                    </button>
+                </div>
+                <div id="haberler-content" class="row g-4"></div>
+            </section>
+
+            <!-- Sınav Tarihleri Sayfası -->
+            <section id="page-sinav-tarihleri" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-calendar-event me-2"></i>Sınav Tarihleri</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>Yeni Tarih Ekle
+                    </button>
+                </div>
+                <div id="sinav-tarihleri-content" class="row g-4"></div>
+            </section>
+
+            <!-- Öğretmenler Sayfası -->
+            <section id="page-ogretmenler" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-people me-2"></i>Öğretmenlerimiz</h2>
+                </div>
+
+                <!-- OKUL YÖNETİMİ -->
+                <div class="teachers-management mb-5">
+                    <div class="management-header text-center mb-4">
+                        <h3 class="management-title">
+                            <i class="bi bi-building me-2"></i>OKUL YÖNETİMİ
+                        </h3>
+                    </div>
+
+                    <!-- Okul Müdürü -->
+                    <div class="principal-card mb-4">
+                        <div class="principal-content">
+                            <div class="principal-icon">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                            <div class="principal-info">
+                                <h4 class="principal-name">İbrahim ERGEN</h4>
+                                <p class="principal-title">Okul Müdürü</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Müdür Yardımcıları -->
+                    <div class="assistant-principals">
+                        <h5 class="assistant-title text-center mb-3">MÜDÜR YARDIMCILARI</h5>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="assistant-card">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                    <h6>Selim KAÇMAZ</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="assistant-card">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                    <h6>Tuğba GÜNDOĞAN</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="assistant-card">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                    <h6>Yaser TUNÇ</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÖĞRETMENLERİMİZ -->
+                <div class="teachers-section">
+                    <div class="section-header text-center mb-4">
+                        <h3 class="section-title">
+                            <i class="bi bi-mortarboard me-2"></i>ÖĞRETMENLERİMİZ
+                        </h3>
+                    </div>
+
+                    <!-- MATEMATİK ÖĞRETMENLERİ (Mavi) -->
+                    <div class="teacher-branch mb-4" data-branch="matematik">
+                        <div class="branch-header bg-primary">
+                            <i class="bi bi-calculator me-2"></i>
+                            <h4>MATEMATİK ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">10 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Ayşegül Doğan</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Ayşegül Özdemir Şahin</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Bülent Demirel</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Emine Kahveci</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Evrim Kara Alkan</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Kezban Burçin Balık</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Tuğba Tamer Çevik</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Gülay Evirgen</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Kemal Şimşek</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-primary-light">Kübra Karaca</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TÜRKÇE ÖĞRETMENLERİ (Yeşil) -->
+                    <div class="teacher-branch mb-4" data-branch="turkce">
+                        <div class="branch-header bg-success">
+                            <i class="bi bi-book me-2"></i>
+                            <h4>TÜRKÇE ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">12 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Tülay Kalem</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Derya Kahraman</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Şirvan Ata Kaya</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Zeynep Yeşim Saygılı</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Nil Yeşim Ertür</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Özgül Akkaş</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Nüket Meral</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Nihan Yılmaz</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Servet Bakır 👑</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Neziha Atasoy</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">Leyla Kobak</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-success-light">İsmail Budak</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- İNGİLİZCE ÖĞRETMENLERİ (Turuncu) -->
+                    <div class="teacher-branch mb-4" data-branch="ingilizce">
+                        <div class="branch-header bg-warning">
+                            <i class="bi bi-translate me-2"></i>
+                            <h4>İNGİLİZCE ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">7 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">İpek Eryuva</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">Samiye Aksakallı</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">Deniz Orhan</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">Zehra Anbarci</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">Okşan Çetiz</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">Zeynep Figen Öztürk</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-warning-light">Ayla Akpınar</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FEN BİLİMLERİ ÖĞRETMENLERİ (Mor) -->
+                    <div class="teacher-branch mb-4" data-branch="fen">
+                        <div class="branch-header bg-purple">
+                            <i class="bi bi-flask me-2"></i>
+                            <h4>FEN BİLİMLERİ ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">8 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Sema Şenalp</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Mehmet Cezim</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Sevda Güngör</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Muharrem Yıldız</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Şerife Kınık</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Aysun Çınar</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Fatma Uçar</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-purple-light">Nazan Budak</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOSYAL BİLGİLER ÖĞRETMENLERİ (Kırmızı) -->
+                    <div class="teacher-branch mb-4" data-branch="sosyal">
+                        <div class="branch-header bg-danger">
+                            <i class="bi bi-globe me-2"></i>
+                            <h4>SOSYAL BİLGİLER ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">6 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-danger-light">Serap Kılavuz</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-danger-light">Arzu Yıldırım</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-danger-light">Necati Yalçın</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-danger-light">İnan Acar</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-danger-light">Altan Aysal</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-danger-light">Müge Ulaştıran Akar</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MÜZİK ÖĞRETMENLERİ (Pembe) -->
+                    <div class="teacher-branch mb-4" data-branch="muzik">
+                        <div class="branch-header bg-pink">
+                            <i class="bi bi-music-note-beamed me-2"></i>
+                            <h4>MÜZİK ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">3 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-pink-light">Buket Gülay Ayna</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-pink-light">Elif Rüya Yıldırım</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-pink-light">Özge Yıldırım</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TEKNOLOJİ TASARIM ÖĞRETMENLERİ (Gri) -->
+                    <div class="teacher-branch mb-4" data-branch="teknoloji">
+                        <div class="branch-header bg-secondary">
+                            <i class="bi bi-cpu me-2"></i>
+                            <h4>TEKNOLOJİ TASARIM ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">4 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-secondary-light">Bülent Ünver</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-secondary-light">Hafize Aşçı</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-secondary-light">Atiye Senem Tuğ</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-secondary-light">Nursel Pozan</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GÖRSEL SANATLAR ÖĞRETMENLERİ (Sarı) -->
+                    <div class="teacher-branch mb-4" data-branch="gorsel">
+                        <div class="branch-header bg-yellow">
+                            <i class="bi bi-palette me-2"></i>
+                            <h4>GÖRSEL SANATLAR ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">2 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-yellow-light">Ogün Hazar</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-yellow-light">Serap Bektaş</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BEDEN EĞİTİMİ ÖĞRETMENLERİ (Koyu Yeşil) -->
+                    <div class="teacher-branch mb-4" data-branch="beden">
+                        <div class="branch-header bg-dark-green">
+                            <i class="bi bi-trophy me-2"></i>
+                            <h4>BEDEN EĞİTİMİ ÖĞRETMENLERİ</h4>
+                            <span class="teacher-count">4 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-dark-green-light">Menekşe Kökemli</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-dark-green-light">Müzeyyen İlhan</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-dark-green-light">Süleyman Karakurt</div></div>
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-dark-green-light">Yasin Günay</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DİN KÜLTÜRÜ VE AHLAK BİLGİSİ ÖĞRETMENİ (Kahverengi) -->
+                    <div class="teacher-branch mb-4" data-branch="din">
+                        <div class="branch-header bg-brown">
+                            <i class="bi bi-book-half me-2"></i>
+                            <h4>DİN KÜLTÜRÜ VE AHLAK BİLGİSİ ÖĞRETMENİ</h4>
+                            <span class="teacher-count">1 Öğretmen</span>
+                        </div>
+                        <div class="branch-teachers">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6"><div class="teacher-card bg-brown-light">Harun Koçbaş</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toplam İstatistik -->
+                <div class="teachers-stats text-center mt-5">
+                    <div class="stats-card">
+                        <h3><i class="bi bi-people-fill me-2"></i>TOPLAM</h3>
+                        <p class="total-count">60 Öğretmen</p>
+                        <p class="stats-subtitle">Şehit Erkan Er Ortaokulu Öğretmen Kadrosu</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tanıtım Sayfası -->
+            <section id="page-tanitim" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-info-circle me-2"></i>Okulumuzun Tanıtımı</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>İçerik Ekle
+                    </button>
+                </div>
+                <div id="tanitim-content" class="content-area">
+                    <!-- Hero Başlık -->
+                    <div class="school-intro-hero text-center mb-5 p-5" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%); border-radius: 20px; border: 2px solid rgba(102, 126, 234, 0.1);">
+                        <div class="mb-4">
+                            <i class="bi bi-shield-fill-check" style="font-size: 3.5rem; color: #667eea; opacity: 0.9;"></i>
+                        </div>
+                        <h3 class="display-3 fw-bold mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1px;">
+                            Şehit Erkan Er Ortaokulu
+                        </h3>
+                        <p class="lead mb-4" style="font-size: 1.3rem; line-height: 2.2; color: #2c3e50; font-weight: 500;">
+                            Türkiye Cumhuriyeti'nin çağdaş eğitim vizyonu doğrultusunda,<br>
+                            bilim ve teknoloji odaklı, evrensel değerleri benimsemiş,<br>
+                            milli kültürümüze sahip çıkan, <strong style="color: #667eea;">yetkin bireyler</strong> yetiştiren<br>
+                            <strong style="color: #764ba2;">köklü bir eğitim kurumudur.</strong>
+                        </p>
+                        <div class="mt-5 p-4" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%); border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); border: 1px solid rgba(102, 126, 234, 0.2);">
+                            <p class="mb-0 fw-bold" style="color: #2c3e50; font-size: 1.15rem; letter-spacing: 0.5px;">
+                                <i class="bi bi-award-fill me-2" style="color: #ffc107; font-size: 1.5rem;"></i>
+                                <span style="color: #667eea;">Mükemmel Altyapı</span>
+                                <span class="mx-2" style="color: #ccc;">•</span>
+                                <span style="color: #764ba2;">Akademik Öncülük</span>
+                                <span class="mx-2" style="color: #ccc;">•</span>
+                                <span style="color: #43e97b;">Çağdaş Eğitim Anlayışı</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Özellikler Grid -->
+                    <div class="features-grid mb-5">
+                        <div class="section-title text-center mb-5">
+                            <h3 class="fw-bold mb-3" style="color: #2c3e50; font-size: 2.3rem; letter-spacing: 0.5px;">
+                                <i class="bi bi-building-fill-check me-2" style="color: #667eea;"></i>Kurumsal Altyapı ve Olanaklar
+                            </h3>
+                            <p class="text-muted mb-0" style="font-size: 1.15rem; line-height: 1.9; max-width: 800px; margin: 0 auto;">
+                                Eğitim-öğretim faaliyetlerimizi destekleyen, uluslararası standartlara uygun,<br>
+                                öğrencilerimizin kapsamlı gelişimini sağlayan kurumsal tesislerimiz
+                            </p>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- Kütüphane -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card h-100 p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-left: 5px solid #667eea; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 8px 25px rgba(102,126,234,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
+                                    <div class="feature-icon mb-3" style="font-size: 3.2rem; color: #667eea;">
+                                        <i class="bi bi-book-half"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.3rem;">Merkezi Kütüphane ve Bilgi Merkezi</h4>
+                                    <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                        Klasik ve çağdaş eserleri, bilimsel yayınları, referans kaynakları ve süreli yayınları barındıran
+                                        zengin koleksiyonumuza sahip kütüphanemiz, akademik araştırma ve bireysel gelişim için
+                                        uygun çalışma ortamları, sessiz okuma alanları ve dijital erişim imkanları sunmaktadır.
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Elektronik katalog ve arşiv sistemi</small>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Bireysel ve grup çalışma salonları</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kantinler -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card h-100 p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%); border-left: 5px solid #f093fb; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 8px 25px rgba(240,147,251,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
+                                    <div class="feature-icon mb-3" style="font-size: 3.2rem; color: #f093fb;">
+                                        <i class="bi bi-basket3-fill"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.3rem;">Kantin Hizmetleri ve Beslenme Alanları</h4>
+                                    <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                        Öğrencilerimizin günlük beslenme ihtiyaçlarını karşılamak üzere tasarlanmış
+                                        kurumsal kantin alanlarımız, sağlık standartlarına uygun şekilde işletilmekte,
+                                        dengeli beslenme alışkanlıklarını destekleyen ürün yelpazesi sunmaktadır.
+                                        Düzenli denetim ve kalite kontrol prosedürleri uygulanmaktadır.
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Standartlara uygun ürün portföyü</small>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Hijyenik ve ferah ortam</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Yemekhane -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card h-100 p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%); border-left: 5px solid #4facfe; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 8px 25px rgba(79,172,254,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
+                                    <div class="feature-icon mb-3" style="font-size: 3.2rem; color: #4facfe;">
+                                        <i class="bi bi-cup-hot-fill"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.3rem;">Yemekhane ve Toplu Beslenme Servisi</h4>
+                                    <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                        Beslenme uzmanları gözetiminde hazırlanan menülerimiz, öğrencilerimizin
+                                        büyüme ve gelişim dönemlerinde dengeli beslenme alışkanlıkları kazanmalarını sağlamaktadır.
+                                        Modern mutfak teknolojileri ve hijyen standartlarıyla işletilen yemekhane kompleksimizde,
+                                        günlük taze ve kaliteli öğünler servis edilmektedir.
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Uzman diyetisyen denetimi</small>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Modern mutfak altyapısı</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bilişim Sınıfları -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card h-100 p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #43e97b15 0%, #38f9d715 100%); border-left: 5px solid #43e97b; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 8px 25px rgba(67,233,123,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
+                                    <div class="feature-icon mb-3" style="font-size: 3.2rem; color: #43e97b;">
+                                        <i class="bi bi-cpu-fill"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.3rem;">Bilişim Teknolojileri ve Tasarım Atölyeleri</h4>
+                                    <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                        Çağdaş donanım ve yazılım altyapısına sahip bilişim laboratuvarlarımızda,
+                                        algoritmik düşünce, programlama dilleri, robotik kodlama, üç boyutlu tasarım
+                                        ve ofis uygulamaları eğitimleri verilmektedir. İnteraktif teknolojiler eşliğinde
+                                        öğrencilerimiz dijital okuryazarlık yetkinliklerini kazanmaktadır.
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Kodlama ve algoritmik düşünce eğitimi</small>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Bireysel çalışma istasyonları</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rehberlik Servisi -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card h-100 p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #fa709a15 0%, #fee14015 100%); border-left: 5px solid #fa709a; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 8px 25px rgba(250,112,154,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
+                                    <div class="feature-icon mb-3" style="font-size: 3.2rem; color: #fa709a;">
+                                        <i class="bi bi-heart-pulse-fill"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.3rem;">Psikolojik Danışma ve Rehberlik Merkezi</h4>
+                                    <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                        Alanında uzman rehber öğretmenlerimiz, öğrencilerimizin akademik yönlendirme,
+                                        kariyer planlama, kişisel ve sosyal gelişim süreçlerinde profesyonel destek sağlamaktadır.
+                                        Bireysel danışmanlık görüşmeleri, grup çalışmaları, veli işbirlikleri
+                                        ve psikometrik değerlendirmeler yoluyla öğrencilerimizin potansiyellerini ortaya çıkarmaktayız.
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Uzman psikolojik danışmanlık</small>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Mesleki yönlendirme ve kariyer planlama</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gelişmiş Sistemler -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card h-100 p-4 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #30cfd015 0%, #33086715 100%); border-left: 5px solid #30cfd0; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 8px 25px rgba(48,207,208,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'">
+                                    <div class="feature-icon mb-3" style="font-size: 3.2rem; color: #30cfd0;">
+                                        <i class="bi bi-broadcast-pin"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.3rem;">Entegre Dijital Eğitim Teknolojileri</h4>
+                                    <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                        Tüm derslik ve laboratuvarlarımızda akıllı tahta sistemleri, yüksek çözünürlüklü
+                                        projeksiyon cihazları ve profesyonel ses sistemleri bulunmaktadır.
+                                        Kesintisiz internet altyapımız, dijital içerik kütüphanesi ve etkileşimli eğitim platformlarımızla
+                                        modern öğretim metotları uygulanmaktadır. Güvenlik, otomasyon ve e-okul entegrasyonu tamamlanmıştır.
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Akıllı sınıf sistemleri</small>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="bi bi-check-circle-fill me-2" style="color: #43e97b; font-size: 1.1rem;"></i>
+                                        <small class="text-muted fw-semibold">Kesintisiz dijital altyapı</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sosyal ve Spor Alanları -->
+                    <div class="social-sports-section mb-5 p-5" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); border-radius: 20px; border: 2px solid rgba(102, 126, 234, 0.1);">
+                        <div class="section-header text-center mb-5">
+                            <h3 class="fw-bold mb-3" style="color: #2c3e50; font-size: 2.3rem; letter-spacing: 0.5px;">
+                                <i class="bi bi-trophy-fill me-2" style="color: #ffc107;"></i>Sosyal Gelişim ve Spor Kompleksleri
+                            </h3>
+                            <p class="text-muted mb-0" style="font-size: 1.15rem; line-height: 1.9; max-width: 850px; margin: 0 auto;">
+                                Öğrencilerimizin fiziksel, sosyal ve duygusal gelişimlerini destekleyen,<br>
+                                çok yönlü yetkinlikler kazandıran kurumsal tesislerimiz
+                            </p>
+                        </div>
+
+                        <!-- Bahçe ve Etkinlikler -->
+                        <div class="row g-4 mb-5">
+                            <div class="col-lg-6">
+                                <div class="area-card p-5 rounded-4 h-100 shadow" style="background: linear-gradient(135deg, #ffecd215 0%, #fcb69f15 100%); border: 3px solid #ffecd2; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="area-icon me-4" style="font-size: 3.5rem; color: #2ecc71;">
+                                            <i class="bi bi-tree-fill"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.4rem;">Kapsamlı Yeşil Alanlar ve Rekreasyon Bölgeleri</h4>
+                                            <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                                Peyzaj düzenlemesi yapılmış geniş bahçe alanlarımız, çocuk oyun grupları, dinlenme bankları,
+                                                gölgelendirme elemanları ve zengin bitki örtüsüyle öğrencilerimizin doğal ortamda
+                                                sosyalleşmesini ve dinlenmesini sağlamaktadır. Teneffüs süreçlerinde rekreatif faaliyetler
+                                                için uygun alanlar sunulmaktadır.
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                                <span class="badge" style="background: #2ecc71; padding: 10px 18px; font-size: 0.95rem;">Peyzaj Bahçesi</span>
+                                                <span class="badge" style="background: #3498db; padding: 10px 18px; font-size: 0.95rem;">Rekreasyon Alanları</span>
+                                                <span class="badge" style="background: #e74c3c; padding: 10px 18px; font-size: 0.95rem;">Oyun Parkları</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="area-card p-5 rounded-4 h-100 shadow" style="background: linear-gradient(135deg, #a8edea15 0%, #fed6e315 100%); border: 3px solid #a8edea; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="area-icon me-4" style="font-size: 3.5rem; color: #9b59b6;">
+                                            <i class="bi bi-palette-fill"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.4rem;">Sosyal, Kültürel ve Sanatsal Etkinlik Programları</h4>
+                                            <p class="text-muted mb-3" style="line-height: 1.9; font-size: 1.05rem;">
+                                                Eğitim-öğretim yılı boyunca gerçekleştirilen bilim fuarları, tiyatro performansları,
+                                                müzik dinletileri, spor müsabakaları, sergi organizasyonları, seminer ve konferanslar
+                                                ile öğrencilerimizin çok yönlü yeteneklerini keşfetmeleri ve özgüven kazanmaları
+                                                teşvik edilmektedir.
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                                <span class="badge" style="background: #9b59b6; padding: 10px 18px; font-size: 0.95rem;">Bilim ve Teknoloji</span>
+                                                <span class="badge" style="background: #e67e22; padding: 10px 18px; font-size: 0.95rem;">Sanat ve Kültür</span>
+                                                <span class="badge" style="background: #1abc9c; padding: 10px 18px; font-size: 0.95rem;">Spor Faaliyetleri</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spor Tesisleri -->
+                        <div class="sports-facilities p-5 rounded-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 15px 50px rgba(102, 126, 234, 0.5);">
+                            <h4 class="fw-bold mb-3 text-center text-white" style="font-size: 2rem; letter-spacing: 0.5px;">
+                                <i class="bi bi-trophy-fill me-2"></i>Spor Kompleksi ve Aktivite Alanları
+                            </h4>
+                            <p class="text-center text-white mb-5" style="opacity: 0.95; font-size: 1.15rem; max-width: 750px; margin: 0 auto 2rem;">
+                                Öğrencilerimizin fiziksel gelişimi, takım ruhu ve sağlıklı yaşam alışkanlıkları kazanması amacıyla<br>
+                                kurumsal standartlarda spor tesisleri sunulmaktadır
+                            </p>
+
+                            <div class="row g-4 mt-4">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="sport-badge text-center p-4 rounded-4 h-100" style="background: white; box-shadow: 0 8px 30px rgba(0,0,0,0.18); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-12px)'" onmouseout="this.style.transform='translateY(0)'">
+                                        <div class="mb-3" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                            <i class="bi bi-circle-fill" style="font-size: 2.8rem; color: white;"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.2rem;">Sentetik Halı Saha</h5>
+                                        <p class="text-muted mb-0" style="font-size: 0.95rem; line-height: 1.7;">
+                                            Futbol müsabakaları ve beden eğitimi faaliyetleri için modern sentetik zemin kaplama sistemli saha
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="sport-badge text-center p-4 rounded-4 h-100" style="background: white; box-shadow: 0 8px 30px rgba(0,0,0,0.18); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-12px)'" onmouseout="this.style.transform='translateY(0)'">
+                                        <div class="mb-3" style="background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                            <i class="bi bi-building-fill" style="font-size: 2.8rem; color: white;"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.2rem;">Kapalı Spor Kompleksi</h5>
+                                        <p class="text-muted mb-0" style="font-size: 0.95rem; line-height: 1.7;">
+                                            Basketbol, voleybol ve badminton branşları için ekipman donanımlı kapalı salon tesisi
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="sport-badge text-center p-4 rounded-4 h-100" style="background: white; box-shadow: 0 8px 30px rgba(0,0,0,0.18); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-12px)'" onmouseout="this.style.transform='translateY(0)'">
+                                        <div class="mb-3" style="background: linear-gradient(135deg, #f7b731 0%, #f39c12 100%); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                            <i class="bi bi-life-preserver" style="font-size: 2.8rem; color: white;"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.2rem;">Voleybol Tesisi</h5>
+                                        <p class="text-muted mb-0" style="font-size: 0.95rem; line-height: 1.7;">
+                                            Uluslararası standartlarda açık hava voleybol sahası ve altyapı sistemleri
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="sport-badge text-center p-4 rounded-4 h-100" style="background: white; box-shadow: 0 8px 30px rgba(0,0,0,0.18); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-12px)'" onmouseout="this.style.transform='translateY(0)'">
+                                        <div class="mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                            <i class="bi bi-bullseye" style="font-size: 2.8rem; color: white;"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-3" style="color: #2c3e50; font-size: 1.2rem;">Çok Fonksiyonlu Saha</h5>
+                                        <p class="text-muted mb-0" style="font-size: 0.95rem; line-height: 1.7;">
+                                            Farklı spor branşları için esnek kullanıma uygun tasarlanmış aktivite alanı
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sonuç Bölümü -->
+                    <div class="conclusion-section p-5 rounded-4 shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.1);">
+                        <div style="position: absolute; top: -60px; right: -60px; width: 250px; height: 250px; background: rgba(255,255,255,0.08); border-radius: 50%;"></div>
+                        <div style="position: absolute; bottom: -40px; left: -40px; width: 180px; height: 180px; background: rgba(255,255,255,0.08); border-radius: 50%;"></div>
+
+                        <div class="text-center position-relative">
+                            <div class="mb-4">
+                                <div style="display: inline-block; background: rgba(255, 255, 255, 0.15); padding: 25px; border-radius: 50%; backdrop-filter: blur(10px);">
+                                    <i class="bi bi-mortarboard-fill" style="font-size: 4.5rem; color: #ffc107;"></i>
+                                </div>
+                            </div>
+                            <h3 class="fw-bold mb-4 text-white" style="font-size: 2.5rem; letter-spacing: 1px;">
+                                Eğitimde Öncülük, Geleceğe Vizyon
+                            </h3>
+                            <div class="mb-5" style="max-width: 950px; margin: 0 auto;">
+                                <p class="lead text-white" style="font-size: 1.25rem; line-height: 2.1; opacity: 0.98; font-weight: 500;">
+                                    <strong>Şehit Erkan Er Ortaokulu</strong>, Türkiye Cumhuriyeti'nin eğitim felsefesine bağlı,
+                                    bilimsel düşünce yöntemleriyle donanmış, evrensel değerleri özümsemiş,
+                                    milli ve manevi değerlerimize sahip çıkan, çağdaş uygarlık seviyesine ulaşmış,
+                                    üretken, yaratıcı, <strong style="color: #ffc107;">çağın gereklerine uygun yetkinlikler</strong> kazanmış,
+                                    sorumluluk bilinci yüksek, topluma faydalı bireyler yetiştirmeyi misyon edinmiştir.
+                                </p>
+                            </div>
+
+                            <div class="mt-5 p-5 rounded-4" style="background: rgba(255, 255, 255, 0.12); border: 2px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(15px);">
+                                <h5 class="text-white fw-bold mb-4" style="font-size: 1.5rem; letter-spacing: 0.5px;">
+                                    <i class="bi bi-star-fill me-2" style="color: #ffc107;"></i>
+                                    Kurumsal Mükemmellik Kriterleri
+                                </h5>
+                                <div class="row g-4 text-white">
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08);">
+                                            <i class="bi bi-patch-check-fill me-2" style="color: #43e97b; font-size: 1.4rem;"></i>
+                                            <span style="font-size: 1.08rem; font-weight: 500;">Uzman öğretim kadrosu</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08);">
+                                            <i class="bi bi-patch-check-fill me-2" style="color: #43e97b; font-size: 1.4rem;"></i>
+                                            <span style="font-size: 1.08rem; font-weight: 500;">Dijital eğitim altyapısı</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08);">
+                                            <i class="bi bi-patch-check-fill me-2" style="color: #43e97b; font-size: 1.4rem;"></i>
+                                            <span style="font-size: 1.08rem; font-weight: 500;">Profesyonel rehberlik merkezi</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08);">
+                                            <i class="bi bi-patch-check-fill me-2" style="color: #43e97b; font-size: 1.4rem;"></i>
+                                            <span style="font-size: 1.08rem; font-weight: 500;">Kurumsal spor kompleksi</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08);">
+                                            <i class="bi bi-patch-check-fill me-2" style="color: #43e97b; font-size: 1.4rem;"></i>
+                                            <span style="font-size: 1.08rem; font-weight: 500;">Zengin etkinlik programı</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08);">
+                                            <i class="bi bi-patch-check-fill me-2" style="color: #43e97b; font-size: 1.4rem;"></i>
+                                            <span style="font-size: 1.08rem; font-weight: 500;">Güvenli eğitim ortamı</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-4" style="border-top: 2px solid rgba(255, 255, 255, 0.2);">
+                                <h4 class="text-white fw-bold" style="font-size: 2rem; letter-spacing: 1.5px; text-transform: uppercase;">
+                                    Geleceğe Değer Katıyoruz
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kurallar Sayfası -->
+            <section id="page-kurallar" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-file-text me-2"></i>Okulumuzun Kuralları</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>İçerik Ekle
+                    </button>
+                </div>
+                <div id="kurallar-content" class="content-area"></div>
+            </section>
+
+            <!-- Ders Detay Sayfası -->
+            <section id="page-ders-detay" class="page-section d-none">
+                <button id="backBtn" class="btn btn-outline-secondary mb-3">
+                    <i class="bi bi-arrow-left me-1"></i>Geri Dön
+                </button>
+                <div class="page-header mb-4">
+                    <h2 id="dersBaslik"></h2>
+                </div>
+
+                <div class="sinif-secim mb-4">
+                    <h4 class="mb-3">Sınıf Seçiniz</h4>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary sinif-btn" data-sinif="5">5. Sınıf</button>
+                        <button type="button" class="btn btn-outline-primary sinif-btn" data-sinif="6">6. Sınıf</button>
+                        <button type="button" class="btn btn-outline-primary sinif-btn" data-sinif="7">7. Sınıf</button>
+                        <button type="button" class="btn btn-outline-primary sinif-btn" data-sinif="8">8. Sınıf</button>
+                    </div>
+                </div>
+
+                <div id="dersIcerik">
+                    <div class="page-header mb-4">
+                        <h4>Ders İçerikleri</h4>
+                        <button class="btn btn-add d-none">
+                            <i class="bi bi-plus-circle me-1"></i>İçerik Ekle
+                        </button>
+                    </div>
+                    <div id="icerikler-content" class="row g-4"></div>
+                </div>
+            </section>
+
+
+            <!-- LGS Teknikleri Sayfası -->
+            <section id="page-lgs-teknikler" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-lightbulb me-2"></i>LGS Teknikleri</h2>
+                </div>
+                <div class="lgs-article">
+                                        <li>Zihinsel yorgunluğun önlenmesi</li>
+                                        <li>Çalışma motivasyonunun yüksek tutulması</li>
+                                        <li>Günlük hedeflerin daha kolay takip edilmesi</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Sınav Öncesi Kahvaltı -->
+                                <h3><i class="bi bi-cup-hot me-2"></i>2. Sınav Günü Kahvaltısı - Ne Yemeli?</h3>
+
+                                <div class="success-box">
+                                    <h4><i class="bi bi-check-circle me-2"></i>Kesinlikle Tüketilmesi Gerekenler:</h4>
+                                    <ul>
+                                        <li><strong>Yumurta</strong> - Protein kaynağı, beyin fonksiyonlarını destekler</li>
+                                        <li><strong>Tam tahıllı ekmek</strong> - Uzun süreli enerji sağlar</li>
+                                        <li><strong>Peynir</strong> - Kalsiyum ve protein açısından zengin</li>
+                                        <li><strong>Muz</strong> - Potasyum içerir, konsantrasyonu artırır</li>
+                                        <li><strong>Ceviz</strong> - Omega-3 beyin gücünü destekler</li>
+                                        <li><strong>Süt veya ayran</strong> - Kalsiyum ve probiyotik</li>
+                                        <li><strong>Bal</strong> - Doğal şeker, hızlı enerji</li>
+                                        <li><strong>Zeytin</strong> - Sağlıklı yağlar</li>
+                                    </ul>
+                                </div>
+
+                                <div class="danger-box">
+                                    <h4><i class="bi bi-x-circle me-2"></i>Kesinlikle Uzak Durulması Gerekenler:</h4>
+                                    <ul>
+                                        <li><strong>Gazlı içecekler</strong> - Karın şişkinliği ve gaz yapar</li>
+                                        <li><strong>Yağlı börekler/tost</strong> - Sindirim zorluğu, uyuşukluk</li>
+                                        <li><strong>Fasulye, nohut, mercimek</strong> - Gaz ve karın ağrısı riski</li>
+                                        <li><strong>Lahana, brokoli, karnabahar</strong> - Gaz yapıcı sebzeler</li>
+                                        <li><strong>Çikolata (fazla)</strong> - Şeker düşüşü, huzursuzluk</li>
+                                        <li><strong>Çok baharatlı yemekler</strong> - Mide rahatsızlığı</li>
+                                        <li><strong>Soğan, sarımsak (aşırı)</strong> - Gaz ve rahatsızlık</li>
+                                        <li><strong>Aşırı şekerli gıdalar</strong> - Ani enerji düşüşü</li>
+                                        <li><strong>Yeni denenen yiyecekler</strong> - Alerji riski</li>
+                                    </ul>
+                                    <p><strong>ÖNEMLİ:</strong> Sınav sabahı kesinlikle aç kalmayın! Boş midede sınava girmek konsantrasyon kaybına neden olur.</p>
+                                </div>
+
+                                <div class="warning-box">
+                                    <h4><i class="bi bi-exclamation-triangle me-2"></i>Sınav Günü Beslenme İpuçları:</h4>
+                                    <ul>
+                                        <li>Sınav saatinden <strong>2-3 saat önce</strong> kahvaltı yapın</li>
+                                        <li>Bol su için (2-3 bardak), ama aşırı sıvı almayın</li>
+                                        <li>Normal porsiyonlarda yiyin, aşırı doymayın</li>
+                                        <li>Kahvaltıyı aceleye getirmeyin, yavaş çiğneyin</li>
+                                        <li>Yanınıza su ve muz alın (ara vermede yiyebilirsiniz)</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Çalışma Teknikleri -->
+                                <h3><i class="bi bi-book-half me-2"></i>3. Etkili Çalışma Teknikleri</h3>
+
+                                <h4>Aktif Tekrar Yöntemi (Active Recall)</h4>
+                                <div class="technique-box">
+                                    <p>Kitaba bakmadan, öğrendiğiniz konuyu kendi cümlelerinizle anlatmaya çalışın. Bu, pasif okumadan çok daha etkili bir öğrenme yöntemidir.</p>
+                                    <ul>
+                                        <li>Konu bitince kitabı kapatın</li>
+                                        <li>Boş bir kağıda öğrendiklerinizi yazın</li>
+                                        <li>Unuttuğunuz kısımları kontrol edin</li>
+                                        <li>Eksik kısımları tekrar çalışın</li>
+                                    </ul>
+                                </div>
+
+                                <h4>Zihin Haritaları (Mind Mapping)</h4>
+                                <div class="technique-box">
+                                    <p>Konuları görsel olarak organize edin. Ana konu merkezde, alt konular dallar şeklinde.</p>
+                                    <ul>
+                                        <li>Renkli kalemler kullanın</li>
+                                        <li>Her dal için farklı renk seçin</li>
+                                        <li>Resimler ve semboller ekleyin</li>
+                                        <li>Zihin haritasını sık sık gözden geçirin</li>
+                                    </ul>
+                                </div>
+
+                                <h4>Feynman Tekniği</h4>
+                                <div class="technique-box">
+                                    <p>Öğrendiğiniz konuyu, hiç bilmeyen birine anlatıyormuş gibi basit kelimelerle açıklayın.</p>
+                                    <ol>
+                                        <li>Konuyu seç ve öğren</li>
+                                        <li>Konuyu basit kelimelerle anlat (sesli veya yazılı)</li>
+                                        <li>Takıldığın yerleri belirle</li>
+                                        <li>Kaynaklara dön ve öğren</li>
+                                        <li>Tekrar basitleştir ve anlat</li>
+                                    </ol>
+                                </div>
+
+                                <h4>Aralıklı Tekrar (Spaced Repetition)</h4>
+                                <div class="technique-box">
+                                    <p>Öğrendiğiniz bilgiyi belirli aralıklarla tekrar edin. Bu, bilginin uzun süreli hafızaya geçmesini sağlar.</p>
+                                    <ul>
+                                        <li><strong>1. Gün:</strong> Yeni konuyu öğren</li>
+                                        <li><strong>2. Gün:</strong> İlk tekrar</li>
+                                        <li><strong>4. Gün:</strong> İkinci tekrar</li>
+                                        <li><strong>7. Gün:</strong> Üçüncü tekrar</li>
+                                        <li><strong>15. Gün:</strong> Dördüncü tekrar</li>
+                                        <li><strong>30. Gün:</strong> Son tekrar</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Dersten Sıkılma -->
+                                <h3><i class="bi bi-emoji-frown me-2"></i>4. "Dersten Sıkılıyorum, Ne Yapmalıyım?"</h3>
+
+                                <p>Ders çalışırken sıkılmak normaldir. İşte bu durumda yapabilecekleriniz:</p>
+
+                                <h4><i class="bi bi-1-circle me-2"></i>Çalışma Ortamını Değiştir</h4>
+                                <div class="technique-box">
+                                    <ul>
+                                        <li>Farklı bir odaya geç</li>
+                                        <li>Masanı yeniden düzenle</li>
+                                        <li>Aydınlatmayı değiştir</li>
+                                        <li>Pencere kenarında çalış</li>
+                                        <li>Kütüphaneye git (değişim motivasyon yaratır)</li>
+                                    </ul>
+                                </div>
+
+                                <h4><i class="bi bi-2-circle me-2"></i>Çalışma Yöntemini Değiştir</h4>
+                                <div class="technique-box">
+                                    <ul>
+                                        <li>Sadece okuyorsan, kağıda yazarak çalış</li>
+                                        <li>Soru çözüyorsan, konu tekrarı yap</li>
+                                        <li>Video ders izle</li>
+                                        <li>Sesli anlat (kendine öğretmen gibi)</li>
+                                        <li>Flashcard (kartlı) çalışma dene</li>
+                                    </ul>
+                                </div>
+
+                                <h4><i class="bi bi-3-circle me-2"></i>Dersi Değiştir</h4>
+                                <div class="technique-box">
+                                    <p>Matematik sıkıyorsa, Türkçe'ye geç. Farklı dersler arası geçiş yapmak zihnini tazeler.</p>
+                                    <ul>
+                                        <li>Her 45-60 dakikada ders değiştir</li>
+                                        <li>Sevmediğin derslerle sevdiğin dersleri dengele</li>
+                                        <li>Zorlara başla, kolay derslerle bitir (motivasyon için)</li>
+                                    </ul>
+                                </div>
+
+                                <h4><i class="bi bi-4-circle me-2"></i>Fiziksel Aktivite Yap</h4>
+                                <div class="technique-box">
+                                    <ul>
+                                        <li>10 dakika tempolu yürü</li>
+                                        <li>Şınav, mekik çek (kan dolaşımı artar)</li>
+                                        <li>Pencereyi aç, temiz hava al</li>
+                                        <li>Germe hareketleri yap</li>
+                                        <li>Merdiven in-çık</li>
+                                    </ul>
+                                </div>
+
+                                <h4><i class="bi bi-5-circle me-2"></i>Ödül Sistemi Kur</h4>
+                                <div class="success-box">
+                                    <p><strong>Motivasyon Stratejisi:</strong> Kendine hedefler koy ve ödüllendir.</p>
+                                    <ul>
+                                        <li>"1 saat matematik çözdüğümde 15 dakika oyun oynayacağım"</li>
+                                        <li>"Bu hafta planıma uyarsam hafta sonu sinemaya gideceğim"</li>
+                                        <li>"Bu konuyu bitirince en sevdiğim tatlıyı yiyeceğim"</li>
+                                        <li>Küçük hedefler belirle, sık ödüllendir</li>
+                                    </ul>
+                                </div>
+
+                                <h4><i class="bi bi-6-circle me-2"></i>Sosyal Motivasyon</h4>
+                                <div class="technique-box">
+                                    <ul>
+                                        <li>Arkadaşınla birlikte çalış (rekabet motivasyon yaratır)</li>
+                                        <li>Online çalışma gruplarına katıl</li>
+                                        <li>Ailenle hedeflerini paylaş</li>
+                                        <li>Sosyal medyada çalışma hesapları takip et</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Sınav Kaygısı -->
+                                <h3><i class="bi bi-heart-pulse me-2"></i>5. Sınav Kaygısıyla Başa Çıkma</h3>
+
+                                <h4>Nefes Egzersizleri</h4>
+                                <div class="technique-box">
+                                    <p><strong>4-7-8 Nefes Tekniği:</strong></p>
+                                    <ol>
+                                        <li>4 saniye burnundan nefes al</li>
+                                        <li>7 saniye nefesini tut</li>
+                                        <li>8 saniye ağzından ver</li>
+                                        <li>4 kez tekrarla</li>
+                                    </ol>
+                                    <p>Bu teknik, heyecanı ve kaygıyı azaltır, zihnini sakinleştirir.</p>
+                                </div>
+
+                                <h4>Pozitif Oto-Telkin</h4>
+                                <div class="success-box">
+                                    <p>Her sabah aynaya bakarak kendinize söyleyin:</p>
+                                    <ul>
+                                        <li>"Ben bu sınava hazırım"</li>
+                                        <li>"Elimden gelenin en iyisini yapacağım"</li>
+                                        <li>"Her gün daha iyiye gidiyorum"</li>
+                                        <li>"Başarabilirim ve başaracağım"</li>
+                                    </ul>
+                                </div>
+
+                                <h4>Sınav Öncesi Gece</h4>
+                                <div class="warning-box">
+                                    <ul>
+                                        <li><strong>Erken uyu</strong> - En az 7-8 saat uyku</li>
+                                        <li><strong>Çok zorlanma</strong> - Son gece konu bitirmeye çalışma</li>
+                                        <li><strong>Malzemelerini hazırla</strong> - Kalem, silgi, saat, kimlik</li>
+                                        <li><strong>Rahatla</strong> - Film izle, müzik dinle, duş al</li>
+                                        <li><strong>Telefon kullanma</strong> - Ekran ışığı uykuyu bozar</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Bonus İpuçları -->
+                                <h3><i class="bi bi-lightbulb-fill me-2"></i>6. Bonus İpuçları</h3>
+
+                                <div class="technique-box">
+                                    <h4>Sınav Sırasında:</h4>
+                                    <ul>
+                                        <li><strong>Önce kolay soruları çöz</strong> - Özgüven kazan</li>
+                                        <li><strong>Zamanını yönet</strong> - Her soru için ortalama süre belirle</li>
+                                        <li><strong>Takılma</strong> - Zor soruyu işaretle, sonra dön</li>
+                                        <li><strong>Heyecanlanırsan derin nefes al</strong> - 10 saniye gözlerini kapa</li>
+                                        <li><strong>Her soruyu dikkatlice oku</strong> - Acele etme</li>
+                                        <li><strong>Cevaplarını kontrol et</strong> - Son 10 dakika gözden geçir</li>
+                                    </ul>
+                                </div>
+
+                                <div class="success-box">
+                                    <h4>Uzun Vadeli Başarı İçin:</h4>
+                                    <ul>
+                                        <li>Düzenli uyku düzeni (her gün aynı saatte uyu/kalk)</li>
+                                        <li>Spor yap (haftada 3-4 gün, 30 dakika)</li>
+                                        <li>Sağlıklı beslen (fast food'dan uzak dur)</li>
+                                        <li>Sosyal hayatını ihmal etme (hafta sonu arkadaşlarınla vakit geçir)</li>
+                                        <li>Hobilere zaman ayır (müzik, resim, okuma vs.)</li>
+                                        <li>Dijital detoks (telefon/tablet süresini sınırla)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="warning-box">
+                                    <h4><i class="bi bi-exclamation-circle me-2"></i>Unutma:</h4>
+                                    <p><strong>LGS önemli bir sınav ama hayatın tek belirleyicisi değil!</strong> Elinden gelenin en iyisini yap, ama kendine çok fazla baskı yapma. Başarı sadece not değil, öğrenme sürecinde edindiğin alışkanlıklar ve bilgilerdir.</p>
+                                    <p class="mb-0"><em>"Başarı, hazırlık ve fırsatın buluştuğu noktadadır." - Anonim</em></p>
+                                </div>
+
+                </div>
+            </section>
+
+            <!-- LGS Testler Sayfası -->
+            <section id="page-lgs-testler" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-journal-check me-2"></i>Testler</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>Test Ekle
+                    </button>
+                </div>
+                <div id="testler-content" class="content-list"></div>
+            </section>
+
+            <!-- LGS Konu Anlatımları Sayfası -->
+            <section id="page-lgs-konu" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-book me-2"></i>Konu Anlatımları</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>Konu Ekle
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- LGS Testler Sayfası -->
+            <section id="page-lgs-testler" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-journal-check me-2"></i>Testler</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>Test Ekle
+                    </button>
+                </div>
+                <div id="testler-content" class="content-list"></div>
+            </section>
+
+            <!-- LGS Konu Anlatımları Sayfası -->
+            <section id="page-lgs-konu" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-book me-2"></i>Konu Anlatımları</h2>
+                    <button class="btn btn-add d-none">
+                        <i class="bi bi-plus-circle me-1"></i>Konu Ekle
+                    </button>
+                </div>
+                <div id="konu-content" class="content-list"></div>
+            </section>
+                    <h2><i class="bi bi-code-slash me-2"></i>Asent Studios</h2>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="lead">Asent Studios, eğitim teknolojileri alanında yenilikçi çözümler üreten bir yazılım ekibidir.</p>
+                        <p>Projelerimiz, öğrencilerin eğitim hayatlarını kolaylaştırmak ve etkili çalışma platformları sunmak amacıyla geliştirilmektedir.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teknik Destek Sayfası -->
+            <section id="page-destek" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-headset me-2"></i>Teknik Destek</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-envelope me-2"></i>E-posta</h5>
+                                <p class="card-text">m.eymen.gursu@gmail.com</p>
+                                <a href="mailto:m.eymen.gursu@gmail.com" class="btn btn-primary">
+                                    <i class="bi bi-send me-2"></i>Mail Gönder
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-discord me-2"></i>Discord</h5>
+                                <p class="card-text">pavel.2308</p>
+                                <button class="btn btn-primary" onclick="navigator.clipboard.writeText('pavel.2308')">
+                                    <i class="bi bi-clipboard me-2"></i>Kopyala
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Credits Sayfası -->
+            <section id="page-credits" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-award me-2"></i>Credits</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card credits-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="bi bi-code-square me-2"></i>Scripters</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item"><strong>MEHMET EYMEN G.</strong> (Baş Scripter)</li>
+                                    <li class="list-group-item"><strong>ERHAN G.</strong> (Baş Scripter)</li>
+                                    <li class="list-group-item">ESAT G. (Yardımcı Scripter)</li>
+                                    <li class="list-group-item">KUSCUK (Yardımcı Scripter)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card credits-card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="bi bi-bug me-2"></i>Testers</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">TOPRAK U.</li>
+                                    <li class="list-group-item">EMİR K.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card credits-card">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0"><i class="bi bi-heart-fill me-2"></i>Thank You For Supporting</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Serap Kılavuz</li>
+                                    <li class="list-group-item">Ayla Akpınar</li>
+                                    <li class="list-group-item">Önder</li>
+                                    <li class="list-group-item">Sinan</li>
+                                    <li class="list-group-item">REYHAN</li>
+                                    <li class="list-group-item">AYŞEGÜL ÖZDEMİR ŞAHİN</li>
+                                    <li class="list-group-item">AYSUN ÇINAR</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card credits-card">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="bi bi-star-fill me-2"></i>Proje Öncüleri</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Önder</li>
+                                    <li class="list-group-item">Sinan</li>
+                                    <li class="list-group-item">Erhan GÜRSU</li>
+                                    <li class="list-group-item"><strong>İbrahim Ergen</strong> (Müdür)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tatil Günleri Sayfası -->
+            <section id="page-tatil-gunleri" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-calendar-check me-2"></i>Tatil Günleri ve Önemli Tarihler</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card countdown-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title"><i class="bi bi-snow me-2"></i>Sömestr Tatili</h5>
+                                <p class="text-muted">19 Ocak 2026</p>
+                                <div class="countdown" id="somestr-countdown"></div>
+                                <p class="mt-3 badge bg-success">15 Gün Tatil</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card countdown-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title"><i class="bi bi-flower1 me-2"></i>Ara Tatil</h5>
+                                <p class="text-muted">16 Mart 2026</p>
+                                <div class="countdown" id="ara-tatil-countdown"></div>
+                                <p class="mt-3 badge bg-info">1 Hafta Tatil</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card countdown-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title"><i class="bi bi-sun me-2"></i>Yaz Tatili</h5>
+                                <p class="text-muted">21 Haziran 2026</p>
+                                <div class="countdown" id="yaz-tatil-countdown"></div>
+                                <p class="mt-3 badge bg-warning text-dark">3 Ay Tatil</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card countdown-card bg-gradient-primary text-white">
+                            <div class="card-body text-center">
+                                <h5 class="card-title"><i class="bi bi-trophy me-2"></i>LGS Sınavı</h5>
+                                <p>14 Haziran 2026</p>
+                                <div class="countdown text-white" id="lgs-countdown"></div>
+                                <p class="mt-3"><strong>Başarıya Giden Yol!</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- İstiklal Marşı Sayfası -->
+            <section id="page-istiklal-marsi" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-flag me-2"></i>İstiklal Marşı</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="istiklal-marsi-content">
+                            <div class="kita">
+                                <h5>1. Kıta</h5>
+                                <p>Korkma, sönmez bu şafaklarda yüzen al sancak;<br>
+                                Sönmeden yurdumun üstünde tüten en son ocak.<br>
+                                O benim milletimin yıldızıdır, parlayacak;<br>
+                                O benimdir, o benim milletimindir ancak.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>2. Kıta</h5>
+                                <p>Çatma, kurban olayım çehreni ey nazlı hilâl!<br>
+                                Kahraman ırkıma bir gül! Ne bu şiddet bu celâl?<br>
+                                Sana olmaz dökülen kanlarımız sonra helâl,<br>
+                                Hakkıdır, Hakk'a tapan, milletimin istiklâl!</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>3. Kıta</h5>
+                                <p>Ben ezelden beridir hür yaşadım, hür yaşarım.<br>
+                                Hangi çılgın bana zincir vuracakmış? Şaşarım!<br>
+                                Kükremiş sel gibiyim, bendimi çiğner, aşarım.<br>
+                                Yırtarım dağları, enginlere sığmam, taşarım.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>4. Kıta</h5>
+                                <p>Garbın âfâkını sarmışsa çelik zırhlı duvar,<br>
+                                Benim iman dolu göğsüm gibi serhaddim var.<br>
+                                Ulusun, korkma! Nasıl böyle bir imanı boğar,<br>
+                                "Medeniyet!" dediğin tek dişi kalmış canavar?</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>5. Kıta</h5>
+                                <p>Arkadaş! Yurduma alçakları uğratma, sakın.<br>
+                                Siper et gövdeni, dursun bu hayâsızca akın.<br>
+                                Doğacaktır sana va'dettiği günler Hakk'ın...<br>
+                                Kim bilir, belki yarın, belki yarından da yakın.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>6. Kıta</h5>
+                                <p>Bastığın yerleri "toprak!" diyerek geçme, tanı:<br>
+                                Düşün altındaki binlerce kefensiz yatanı.<br>
+                                Sen şehit oğlusun, incitme, yazıktır, atanı:<br>
+                                Verme, dünyaları alsan da, bu cennet vatanı.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>7. Kıta</h5>
+                                <p>Kim bu cennet vatanın uğruna olmaz ki fedâ?<br>
+                                Şühedâ fışkıracak toprağı sıksan, şühedâ!<br>
+                                Cânı, cânânı, bütün varımı alsın da Hudâ,<br>
+                                Etmesin tek vatanımdan beni dünyada cüdâ.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>8. Kıta</h5>
+                                <p>Ruhumun senden, İlâhî, şudur ancak emeli:<br>
+                                Değmesin ma'bedimin göğsüne nâmahrem eli.<br>
+                                Bu ezanlar-ki şehâdetleri dinin temeli,<br>
+                                Ebedî yurdumun üstünde benim inlemeli.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>9. Kıta</h5>
+                                <p>O zaman vecd ile bin secde eder -varsa- taşım,<br>
+                                Her cerîhamdan, İlâhî, boşanıp kanlı yaşım,<br>
+                                Fışkırır ruh-ı mücerred gibi yerden na'şım;<br>
+                                O zaman yükselerek arşa değer belki başım.</p>
+                            </div>
+
+                            <div class="kita">
+                                <h5>10. Kıta</h5>
+                                <p>Dalgalan sen de şafaklar gibi ey şanlı hilâl!<br>
+                                Olsun artık dökülen kanlarımın hepsi helâl.<br>
+                                Ebediyyen sana yok, ırkıma yok izmihlâl:<br>
+                                Hakkıdır, hür yaşamış, bayrağımın hürriyet;<br>
+                                Hakkıdır, Hakk'a tapan, milletimin istiklâl!</p>
+                            </div>
+
+                            <p class="text-end mt-4 text-muted"><em>- Mehmet Akif Ersoy</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gençliğe Hitabe Sayfası -->
+            <section id="page-genclige-hitabe" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-quote me-2"></i>Gençliğe Hitabe</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="genclige-hitabe-content">
+                            <p class="lead">Ey Türk gençliği!</p>
+
+                            <p>Birinci vazifen, Türk istiklâlini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir.</p>
+
+                            <p>Mevcudiyetinin ve istikbalinin yegâne temeli budur. Bu temel, senin en kıymetli hazinendir. İstikbalde dahi, seni bu hazineden mahrum etmek isteyecek dahilî ve haricî bedhahların olacaktır. Bir gün, istiklâl ve cumhuriyeti müdafaa mecburiyetine düşersen, vazifeye atılmak için, içinde bulunacağın vaziyetin imkân ve şeraitini düşünmeyeceksin! Bu imkân ve şerait, çok namüsait bir mahiyette tezahür edebilir. İstiklâl ve cumhuriyetine kastedecek düşmanlar, bütün dünyada emsali görülmemiş bir galibiyetin mümessili olabilirler. Cebren ve hile ile aziz vatanın, bütün kaleleri zaptedilmiş, bütün tersanelerine girilmiş, bütün orduları dağıtılmış ve memleketin her köşesi bilfiil işgal edilmiş olabilir. Bütün bu şeraitten daha elîm ve daha vahim olmak üzere, memleketin dahilinde, iktidara sahip olanlar gaflet ve dalâlet ve hattâ hıyanet içinde bulunabilirler. Hattâ bu iktidar sahipleri şahsî menfaatlerini, müstevlilerin siyasî emelleriyle tevhit edebilirler. Millet, fakr ü zaruret içinde harap ve bîtap düşmüş olabilir.</p>
+
+                            <p>Ey Türk istikbalinin evlâdı! İşte, bu ahval ve şerait içinde dahi vazifen, Türk istiklâl ve cumhuriyetini kurtarmaktır. Muhtaç olduğun kudret, damarlarındaki asil kanda mevcuttur.</p>
+
+                            <p class="text-end mt-4 text-muted"><em>- Mustafa Kemal Atatürk</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LGS SAYAÇ Sayfası -->
+            <section id="page-lgs-sayac" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-trophy me-2"></i>LGS Geri Sayım</h2>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card countdown-card bg-gradient-primary text-white">
+                            <div class="card-body text-center py-5">
+                                <i class="bi bi-trophy display-1 mb-4"></i>
+                                <h3 class="card-title mb-3">Liselere Geçiş Sınavı (LGS)</h3>
+                                <p class="fs-5">14 Haziran 2026</p>
+                                <div class="countdown text-white" id="lgs-sayac-countdown"></div>
+                                <div class="mt-4">
+                                    <p class="lead"><strong>Başarıya Giden Yol!</strong></p>
+                                    <p>Hedefinize ulaşmak için her gün çalışın, kendinize inanın!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-info-circle me-2"></i>LGS Hakkında</h5>
+                                <p>LGS (Liselere Geçiş Sınavı), 8. sınıf öğrencilerinin liseye geçiş için girdikleri merkezi sınavdır.</p>
+                                <ul>
+                                    <li>Türkçe: 20 Soru</li>
+                                    <li>Matematik: 20 Soru</li>
+                                    <li>Fen Bilimleri: 20 Soru</li>
+                                    <li>İnkılap Tarihi ve Atatürkçülük: 10 Soru</li>
+                                    <li>Din Kültürü ve Ahlak Bilgisi: 10 Soru</li>
+                                    <li>Yabancı Dil: 10 Soru</li>
+                                </ul>
+                                <p class="text-muted mb-0"><strong>Toplam:</strong> 90 Soru</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kodlama Sayfası -->
+            <section id="page-kodlama" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-braces me-2"></i>Kodlama</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4><i class="bi bi-question-circle me-2"></i>Kodlama Nedir?</h4>
+                                <p class="lead">Kodlama, bilgisayarlara ne yapmaları gerektiğini söylemenin bir yoludur. Tıpkı insanlarla konuşurken Türkçe veya İngilizce kullanmamız gibi, bilgisayarlarla konuşmak için de programlama dilleri kullanırız.</p>
+
+                                <p>Günlük hayatta kullandığımız her şey - telefonlar, bilgisayarlar, oyunlar, web siteleri, hatta akıllı ev cihazları - kod ile çalışır. Kodlama öğrenmek, bu teknolojilerin nasıl çalıştığını anlamamızı ve kendi projelerimizi oluşturmamızı sağlar.</p>
+
+                                <div class="alert alert-info mt-3">
+                                    <i class="bi bi-lightbulb me-2"></i>
+                                    <strong>İpucu:</strong> Kodlama öğrenmek problem çözme, mantıksal düşünme ve yaratıcılık becerilerini geliştirir!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4><i class="bi bi-code-square me-2"></i>Hangi Programlama Dilleri Vardır?</h4>
+
+                                <div class="row g-3 mt-2">
+                                    <div class="col-md-6">
+                                        <div class="language-card">
+                                            <h5><i class="bi bi-filetype-py me-2"></i>Python</h5>
+                                            <p>Öğrenmesi en kolay dillerden biri. Yapay zeka, veri bilimi, web geliştirme ve oyun yapımında kullanılır.</p>
+                                            <span class="badge bg-success">Yeni Başlayanlar İçin İdeal</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="language-card">
+                                            <h5><i class="bi bi-filetype-js me-2"></i>JavaScript</h5>
+                                            <p>Web siteleri ve web uygulamaları yapmak için kullanılır. Bu site JavaScript ile yapıldı!</p>
+                                            <span class="badge bg-warning text-dark">Web Geliştirme</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="language-card">
+                                            <h5><i class="bi bi-filetype-html me-2"></i>HTML & CSS</h5>
+                                            <p>Web sayfalarının iskeletini (HTML) ve görünümünü (CSS) oluşturur. Programlama değil ama çok önemli!</p>
+                                            <span class="badge bg-primary">Temel Web</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="language-card">
+                                            <h5><i class="bi bi-unity me-2"></i>C#</h5>
+                                            <p>Unity ile oyun geliştirme ve Windows uygulamaları yapmak için kullanılır.</p>
+                                            <span class="badge bg-info">Oyun Geliştirme</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="language-card">
+                                            <h5><i class="bi bi-c-circle me-2"></i>C++</h5>
+                                            <p>Hızlı ve güçlü bir dil. Oyunlar, işletim sistemleri ve yüksek performans gerektiren programlar için kullanılır.</p>
+                                            <span class="badge bg-danger">İleri Seviye</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="language-card">
+                                            <h5><i class="bi bi-filetype-java me-2"></i>Java</h5>
+                                            <p>Android uygulamaları, kurumsal yazılımlar ve büyük sistemler için kullanılır.</p>
+                                            <span class="badge bg-secondary">Kurumsal</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-success mt-4">
+                                    <h5><i class="bi bi-rocket me-2"></i>Nereden Başlamalı?</h5>
+                                    <ul class="mb-0">
+                                        <li>Yeni başlıyorsan <strong>Python</strong> ile başla</li>
+                                        <li>Web siteleri yapmak istiyorsan <strong>HTML, CSS ve JavaScript</strong> öğren</li>
+                                        <li>Oyun yapmak istiyorsan <strong>C#</strong> ve Unity'yi dene</li>
+                                        <li>Mobil uygulama yapmak istiyorsan <strong>Java</strong> veya <strong>Kotlin</strong> öğren</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hesap Makinesi Sayfası -->
+            <section id="page-hesap-makinesi" class="page-section d-none">
+                <div class="page-header mb-4">
+                    <h2><i class="bi bi-calculator me-2"></i>Hesap Makinesi</h2>
+                    <p class="text-muted">Matematiksel işlemleriniz için profesyonel hesap makinesi</p>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8 col-12">
+                        <div class="calculator-wrapper">
+                            <!-- Ekran -->
+                            <div class="calculator-display">
+                                <div class="calculator-history" id="calcHistory"></div>
+                                <div class="calculator-result" id="calcResult">0</div>
+                            </div>
+
+                            <!-- Tuşlar -->
+                            <div class="calculator-buttons">
+                                <!-- İlk Satır: Temizle ve İşlemler -->
+                                <button class="calc-btn calc-btn-clear" onclick="calculatorClear()">C</button>
+                                <button class="calc-btn calc-btn-operator" onclick="calculatorBackspace()">
+                                    <i class="bi bi-backspace"></i>
+                                </button>
+                                <button class="calc-btn calc-btn-operator" onclick="calculatorPercent()">%</button>
+                                <button class="calc-btn calc-btn-operator" onclick="calculatorOperation('/')">÷</button>
+
+                                <!-- Sayı Satırları -->
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('7')">7</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('8')">8</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('9')">9</button>
+                                <button class="calc-btn calc-btn-operator" onclick="calculatorOperation('*')">×</button>
+
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('4')">4</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('5')">5</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('6')">6</button>
+                                <button class="calc-btn calc-btn-operator" onclick="calculatorOperation('-')">-</button>
+
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('1')">1</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('2')">2</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorNumber('3')">3</button>
+                                <button class="calc-btn calc-btn-operator" onclick="calculatorOperation('+')">+</button>
+
+                                <button class="calc-btn calc-btn-number calc-btn-zero" onclick="calculatorNumber('0')">0</button>
+                                <button class="calc-btn calc-btn-number" onclick="calculatorDecimal()">.</button>
+                                <button class="calc-btn calc-btn-equals" onclick="calculatorEquals()">=</button>
+                            </div>
+
+                            <!-- Klavye Kısayolları Bilgi -->
+                            <div class="calculator-info mt-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-keyboard me-1"></i>
+                                    Klavye desteği: Sayılar, +, -, *, /, Enter (=), Backspace, C (Temizle)
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ayarlar Paneli (Sağdan açılır) -->
+            <div id="ayarlarPanel" class="ayarlar-panel">
+                <div class="ayarlar-header">
+                    <h4><i class="bi bi-sliders me-2"></i>Ayarlar</h4>
+                    <button id="closeAyarlar" class="btn-close-panel">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="ayarlar-content">
+                    <h5 class="mb-3"><i class="bi bi-palette me-2"></i>Tema Seç</h5>
+                    <p class="text-muted small">Sitenin görünümünü değiştir</p>
+
+                    <div class="theme-circles mt-4">
+                        <div class="theme-circle-option" data-theme="light">
+                            <div class="theme-circle light-circle">
+                                <i class="bi bi-sun"></i>
+                            </div>
+                            <span class="theme-circle-label">Açık Tema</span>
+                            <div class="theme-check">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                        </div>
+
+                        <div class="theme-circle-option" data-theme="dark">
+                            <div class="theme-circle dark-circle">
+                                <i class="bi bi-moon"></i>
+                            </div>
+                            <span class="theme-circle-label">Karanlık Tema</span>
+                            <div class="theme-check">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ayarlar Overlay (arka plan kararması) -->
+            <div id="ayarlarOverlay" class="ayarlar-overlay"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2024 Şehit Erkan Er Çalışma Platformu - Tüm Hakları Saklıdır</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Developed by <strong class="text-warning">Asent Studios</strong></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- İçerik Ekleme Modal (Bootstrap) -->
+    <div class="modal fade" id="addContentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>İçerik Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addContentForm">
+                        <div class="mb-3">
+                            <label for="contentType" class="form-label">İçerik Türü</label>
+                            <select class="form-select" id="contentType" required>
+                                <option value="text">Metin</option>
+                                <option value="image">Resim (PNG)</option>
+                                <option value="video">Video Linki</option>
+                                <option value="mixed">Resim + Metin</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="textGroup">
+                            <label for="contentTitle" class="form-label">Başlık</label>
+                            <input type="text" class="form-control" id="contentTitle" placeholder="Başlık giriniz">
+                        </div>
+
+                        <div class="mb-3" id="descGroup">
+                            <label for="contentDesc" class="form-label">Açıklama</label>
+                            <textarea class="form-control" id="contentDesc" rows="4" placeholder="Açıklama giriniz"></textarea>
+                        </div>
+
+                        <div class="mb-3 d-none" id="imageGroup">
+                            <label for="contentImage" class="form-label">Resim Yükle</label>
+                            <input type="file" class="form-control" id="contentImage" accept="image/png,image/jpeg,image/jpg">
+                        </div>
+
+                        <div class="mb-3 d-none" id="videoGroup">
+                            <label for="contentVideo" class="form-label">Video Linki</label>
+                            <input type="url" class="form-control" id="contentVideo" placeholder="YouTube/Video linki">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-check-circle me-2"></i>Ekle
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giriş Modal (Bootstrap) -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-circle me-2"></i>Giriş Yap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">E-posta</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Şifre</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Giriş
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+    <!-- Chat Sistemi -->
+    <!-- Chat Butonu -->
+    <button id="chatToggleBtn" class="chat-toggle-btn" title="Sohbet">
+        <i class="bi bi-chat-dots-fill"></i>
+        <span class="chat-notification-badge d-none">0</span>
+    </button>
+
+    <!-- Chat Paneli -->
+    <div id="chatPanel" class="chat-panel">
+        <div class="chat-header">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-chat-dots-fill me-2" style="font-size: 1.3rem;"></i>
+                <h5 class="mb-0 fw-bold">Okul Sohbet</h5>
+            </div>
+            <button id="chatCloseBtn" class="chat-close-btn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="chat-info-bar">
+            <i class="bi bi-info-circle me-2"></i>
+            <small>Lütfen saygılı ve uygun bir dil kullanın</small>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <!-- Mesajlar buraya gelecek -->
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-group">
+                <input type="text" id="chatMessageInput" class="form-control" placeholder="Mesajınızı yazın..." maxlength="500">
+                <button id="chatSendBtn" class="btn btn-primary">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+            <small class="text-muted d-block mt-1" id="chatUserInfo"></small>
+        </div>
+    </div>
+
+    <!-- İsim ve Sınıf Modal -->
+    <div class="modal fade" id="chatUserModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border: 3px solid #667eea; border-radius: 15px; overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                    <h5 class="modal-title text-white fw-bold">
+                        <i class="bi bi-shield-fill-check me-2"></i>
+                        Sohbete Katılın
+                    </h5>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-info border-0" style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+                        <strong>LÜTFEN GERÇEK İSMİNİZİ VE SINIFINIZI YAZINIZ</strong><br>
+                        <small class="text-muted">Kullanım politikaları gereği (Soyisim belirtmeden)</small>
+                    </div>
+
+                    <form id="chatUserForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-person-fill me-1"></i>
+                                Adınız
+                            </label>
+                            <input type="text" id="chatUserName" class="form-control" placeholder="Örn: Ahmet" required maxlength="20" style="border: 2px solid #667eea;">
+                            <small class="text-muted">Sadece adınız, soyisim yazmayın</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-mortarboard-fill me-1"></i>
+                                Sınıfınız
+                            </label>
+                            <select id="chatUserClass" class="form-select" required style="border: 2px solid #667eea;">
+                                <option value="">Sınıfınızı seçin</option>
+                                <option value="5-A">5-A</option>
+                                <option value="5-B">5-B</option>
+                                <option value="5-C">5-C</option>
+                                <option value="5-D">5-D</option>
+                                <option value="6-A">6-A</option>
+                                <option value="6-B">6-B</option>
+                                <option value="6-C">6-C</option>
+                                <option value="6-D">6-D</option>
+                                <option value="7-A">7-A</option>
+                                <option value="7-B">7-B</option>
+                                <option value="7-C">7-C</option>
+                                <option value="7-D">7-D</option>
+                                <option value="8-A">8-A</option>
+                                <option value="8-B">8-B</option>
+                                <option value="8-C">8-C</option>
+                                <option value="8-D">8-D</option>
+                                <option value="Öğretmen">Öğretmen</option>
+                                <option value="Veli">Veli</option>
+                            </select>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="chatRulesAccept" required>
+                            <label class="form-check-label" for="chatRulesAccept">
+                                <small>Sohbet kurallarını okudum ve kabul ediyorum</small>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn w-100 text-white fw-bold" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 12px;">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Sohbete Katıl
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Dosyaları -->
+    <script src="js/firebase.js?v=2.2"></script>
+    <script src="js/main.js?v=2.2"></script>
+</body>
+</html>
